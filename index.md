@@ -4,7 +4,7 @@ title: "About"
 author_profile: true
 ---
 
-I am Full Professor of Economics at the University of Limerick and Economic Advisor to An Tánaiste and the Minister for Finance.
+Hi there. I am Full Professor of Economics at the University of Limerick.
 
 These days I am interested in macroeconomics, public policy, and innovation. 
 
