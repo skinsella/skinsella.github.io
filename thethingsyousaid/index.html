@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>The things you said</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/*
+VOICE  tender, funny, a family keepsake
+IDEA   a kitchen-table script book, each post a tiny scene with speakers
+PICTURE three hand-drawn speech bubbles, one per child, in their colours
+COLOUR and TYPE  deep night-blue band, white page, a colour per child; Shantell Sans for voices, Source Serif for prose
+LAYOUT single reading column of scenes, sticky filter row, year links
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#12141c);--ink:light-dark(#1b1d24,#ecebe6);--mute:light-dark(#62656f,#a3a6b0);
+--band:light-dark(#1d2a5b,#0b1029);--bandink:#f4f2ea;--card:light-dark(#fff,#1b1e29);--line:light-dark(#e6e3da,#2b2f3d);
+--a:light-dark(#0b7f81,#4fc9c6);--c:light-dark(#c9520f,#ff9a5a);--l:light-dark(#b52a6f,#f27bb3);--d:light-dark(#3d4a7a,#9fb0ee);--o:light-dark(#6b6157,#c7bdb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header.band{background:var(--band);color:var(--bandink)}
+.hero{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font:800 clamp(38px,6vw,64px)/1.02 "Shantell Sans",system-ui,sans-serif;margin:0 0 16px;text-wrap:balance}
+.lede{font-size:19px;max-width:34em;margin:0;opacity:.92}
+.meta{margin-top:18px;font-size:15px;opacity:.75}
+.pic svg{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:700 15px "Shantell Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--k,var(--ink));border-color:var(--k,var(--ink));color:var(--bg)}
+.chip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+input[type=search]{flex:1 1 180px;min-height:44px;font:16px inherit;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.years{max-width:760px;margin:0 auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto}
+.years a{flex:none;font:600 14px "Shantell Sans",sans-serif;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:14px}
+.years a:hover{background:var(--line);color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:8px 16px 80px}
+h2{font:800 34px/1.1 "Shantell Sans",sans-serif;margin:48px 0 8px;color:var(--mute)}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,4vw,28px);margin:18px 0}
+.date{font-size:14px;color:var(--mute);margin-bottom:10px}
+.ttl{font:700 19px "Shantell Sans",sans-serif;margin:0 0 8px}
+.ln{margin:6px 0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px}
+.who{font:700 15px/1.75 "Shantell Sans",sans-serif;color:var(--k);text-align:right}
+.say{white-space:pre-wrap;overflow-wrap:anywhere}
+.nar{margin:8px 0;color:var(--mute);font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere}
+.photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.photos img{max-width:100%;max-height:420px;border-radius:12px;display:block}
+.ctx{font-size:14px;color:var(--mute);margin-bottom:6px}
+.empty{text-align:center;color:var(--mute);padding:60px 0}
+.lock{max-width:460px;margin:48px auto;padding:0 16px}.lock label{display:block;font:700 18px "Shantell Sans",system-ui,sans-serif;margin-bottom:10px}.lockrow{display:flex;gap:8px}.lockrow input{flex:1;min-height:44px;font-size:16px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink)}#lockmsg{min-height:1.5em;color:var(--mute);margin-top:10px}[hidden]{display:none!important}
+footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 60px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.pic{max-width:360px}.ln{grid-template-columns:1fr;gap:0}.who{text-align:left;line-height:1.4}}
+@media(prefers-reduced-motion:no-preference){.pic g{animation:bob 5s ease-in-out infinite}.pic g:nth-child(2){animation-delay:-1.6s}.pic g:nth-child(3){animation-delay:-3.2s}@keyframes bob{50%{transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="hero">
+  <div>
+   <h1>The things you said</h1>
+   <p class="lede">Conversations with Arran, Cillian and Lily, written down by Dad and posted on Facebook as they happened.</p>
+   <p class="meta" id="meta">A private family page</p>
+  </div>
+  <div class="pic" aria-hidden="true">
+   <svg viewBox="0 0 420 300">
+    <g><path d="M40 40h170a26 26 0 0 1 26 26v52a26 26 0 0 1-26 26H96l-30 28 6-28H40a26 26 0 0 1-26-26V66a26 26 0 0 1 26-26z" fill="#4fc9c6"/><path d="M40 40h170a26 26 0 0 1 26 26v8H14v-8a26 26 0 0 1 26-26z" fill="#fff" opacity=".18"/><text x="125" y="102" text-anchor="middle" font-family="Shantell Sans" font-weight="800" font-size="34" fill="#0b1029">Arran</text></g>
+    <g><path d="M220 112h150a24 24 0 0 1 24 24v48a24 24 0 0 1-24 24h-24l8 28-34-28h-100a24 24 0 0 1-24-24v-48a24 24 0 0 1 24-24z" fill="#ff9a5a"/><path d="M220 112h150a24 24 0 0 1 24 24v8H196v-8a24 24 0 0 1 24-24z" fill="#fff" opacity=".18"/><text x="295" y="171" text-anchor="middle" font-family="Shantell Sans" font-weight="800" font-size="32" fill="#0b1029">Cillian</text></g>
+    <g><path d="M60 196h120a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22h-74l-28 18 4-18H60a22 22 0 0 1-22-22v-40a22 22 0 0 1 22-22z" fill="#f27bb3"/><path d="M60 196h120a22 22 0 0 1 22 22v6H38v-6a22 22 0 0 1 22-22z" fill="#fff" opacity=".18"/><text x="120" y="250" text-anchor="middle" font-family="Shantell Sans" font-weight="800" font-size="30" fill="#0b1029">Lily</text></g>
+   </svg>
+  </div>
+ </div>
+</header>
+<section id="lock" class="lock"><form id="lockform"><label for="pw">Enter the family password</label><div class="lockrow"><input id="pw" type="password" autocomplete="current-password" required><button id="lockbtn" class="chip unlock" type="submit">Open</button></div><p id="lockmsg" role="status"></p></form></section>
+<nav class="locked" hidden>
+ <div class="bar" role="group" aria-label="Show conversations with">
+  <button class="chip" data-f="all" aria-pressed="true">Everyone</button>
+  <button class="chip" data-f="a" style="--k:var(--a)" aria-pressed="false">Arran</button>
+  <button class="chip" data-f="c" style="--k:var(--c)" aria-pressed="false">Cillian</button>
+  <button class="chip" data-f="l" style="--k:var(--l)" aria-pressed="false">Lily</button>
+  <input type="search" id="q" placeholder="Search the conversations" aria-label="Search the conversations">
+ </div>
+ <div class="years" id="years"></div>
+</nav>
+<main id="list" class="locked" hidden></main>
+<footer>Kept as written in the original posts, with the children's initials spelled out and Dad named as Dad throughout. Made by Dad, December 2026.</footer>
+<script>
+{
+const KEY={arran:'a',ak:'a',cillian:'c',cillan:'c',cilian:'c',ck:'c',lily:'l',lils:'l',lk:'l',sk:'d',steve:'d',me:'d',dad:'d'};
+const NAMES=/\b(Arran|AK|Cillian|Cillan|Cilian|CK|Lily|Lils|LK)\b/gi;
+const SPK=/^\s*([A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?(?: \d)?)(\s*\([^)]{0,60}\)|\s+\*[^*]{0,20}\*)?((?:\s+to\s+[A-Za-z]+)?)\s*:\s?(.*)$/;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-IE',{day:'numeric',month:'long',year:'numeric'});
+let data=[],filt='all',q='';
+function kids(t){const s=new Set();for(const m of t.matchAll(NAMES))s.add(KEY[m[1].toLowerCase()]);return s}
+function render(e){
+  let lines=e.text.replace(/\r/g,'').split('\n').filter((l,i,a)=>l.trim()||(a[i-1]||'').trim());
+  let out='',title='';
+  const dia=lines.some(l=>{const m=l.match(SPK);return m&&KEY[m[1].trim().toLowerCase()]});
+  lines.forEach((l,i)=>{
+    const m=l.match(SPK),k=m&&KEY[m[1].trim().toLowerCase()];
+    if(m&&(k||(dia&&m[1].length<=14&&!/^(Also|And|Update|Results|PRO TIP|New Year|Skype|Ok)$/i.test(m[1])))){
+      const col=k?`var(--${k})`:'var(--o)';
+      out+=`<div class="ln"><div class="who" style="--k:${col}">${esc(m[1].trim()+(m[2]||'')+(m[3]||''))}</div><div class="say">${esc(m[4])}</div></div>`;
+    }else if(l.trim()){
+      if(i===0&&l.length<60&&lines.length>2&&!/[.?!]$/.test(l.trim()))title=`<p class="ttl">${esc(l.trim())}</p>`;
+      else out+=`<p class="nar">${esc(l.trim())}</p>`;
+    }
+  });
+  const ph=e.photos.map(p=>`<img loading="lazy" src="${esc(p)}" alt="Photo posted with this conversation, ${esc(fmt(e.date))}">`).join('');
+  const cx={comment:'From a comment on Facebook',milestone:'Milestone',column:e.context||''}[e.kind]||'';const ctx=cx?`<div class="ctx">${esc(cx)}</div>`:'';
+  return `<article class="scene">${ctx}<div class="date">${esc(fmt(e.date))}</div>${title}${out}${ph?`<div class="photos">${ph}</div>`:''}</article>`;
+}
+function draw(){
+  const L=document.getElementById('list');
+  const ql=q.toLowerCase();
+  const rows=data.filter(e=>(filt==='all'||e.k.has(filt))&&(!ql||e.text.toLowerCase().includes(ql)));
+  let html='',yr='';const ys=[];
+  for(const e of rows){const y=e.date.slice(0,4);if(y!==yr){yr=y;ys.push(y);html+=`<h2 id="y${y}">${y}</h2>`}html+=render(e)}
+  L.innerHTML=html||'<p class="empty">Nothing matches that. Try another word.</p>';
+  document.getElementById('years').innerHTML=ys.map(y=>`<a href="#y${y}">${y}</a>`).join('');
+}
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  filt=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b));draw();
+}));
+document.getElementById('q').addEventListener('input',ev=>{q=ev.target.value;draw()});
+function start(d){
+  data=d.map(e=>{const k=kids(e.text);(e.kids||[]).forEach(x=>k.add(x));return {...e,k}});
+  const first=data[0].date.slice(0,4),last=data[data.length-1].date.slice(0,4);
+  document.getElementById('meta').textContent=`${data.length} conversations, ${first} to ${last}`;
+  draw();
+}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let enc=null;
+const lockMsg=document.getElementById('lockmsg');
+fetch('data.enc.json').then(r=>r.json()).then(j=>{enc=j}).catch(()=>{lockMsg.textContent='The conversations could not be loaded.'});
+document.getElementById('lockform').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  if(!window.crypto||!crypto.subtle){lockMsg.textContent='Please open this page with https:// at the start of the address.';return}
+  if(!enc){lockMsg.textContent='Still loading, try again in a moment.';return}
+  const btn=document.getElementById('lockbtn');btn.disabled=true;lockMsg.textContent='Opening…';
+  try{
+    const pw=new TextEncoder().encode(document.getElementById('pw').value);
+    const base=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(enc.salt),iterations:enc.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(enc.iv)},key,b64(enc.ct));
+    const obj=JSON.parse(new TextDecoder().decode(plain));
+    obj.dialogues.forEach(e=>{e.photos=e.photos.map(p=>obj.photos[p]||'')});
+    document.getElementById('lock').hidden=true;
+    document.querySelectorAll('.locked').forEach(x=>x.hidden=false);
+    start(obj.dialogues);
+  }catch(err){console.error('unlock',err&&err.stack||err);lockMsg.textContent='That password did not work. Please try again.';btn.disabled=false}
+});
+}
+</script>
+</body>
+</html>
